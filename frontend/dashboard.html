@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard — Nile Roast</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header><div class="wrap head"><a class="logo" href="/">☕ Nile Roast</a><nav><a href="/">Store</a><a href="dashboard.html">Dashboard</a></nav></div></header>
+<main class="wrap">
+  <h1>Dashboard</h1>
+  <p class="muted">Orders &amp; customers, live from the Go backend. Admin key required.</p>
+  <p><input type="text" id="adminKey" placeholder="Admin key (demo: admin123)" value="admin123" style="width:260px"> <button class="btn" id="loadBtn">Load dashboard</button></p>
+  <p id="dashMsg" class="msg"></p>
+  <div id="stats" class="stat-grid"></div>
+  <h2>New orders</h2>
+  <div style="overflow:auto"><table><thead><tr><th>Order</th><th>Customer</th><th>Items</th><th>Total</th><th>Payment</th><th>Status</th><th>Change</th></tr></thead><tbody id="orders"></tbody></table></div>
+  <h2>Customers</h2>
+  <div style="overflow:auto"><table><thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Orders</th><th>Total spent</th></tr></thead><tbody id="customers"></tbody></table></div>
+</main>
+<script src="dashboard.js"></script>
+</body>
+</html>

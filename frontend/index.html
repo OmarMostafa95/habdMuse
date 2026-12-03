@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nile Roast — Specialty Coffee, Roasted in Cairo</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div class="wrap head">
+    <a class="logo" href="/">☕ Nile Roast</a>
+    <nav><a href="#shop">Shop</a><a href="#how">How it works</a><a href="dashboard.html">Dashboard</a></nav>
+    <button id="cartBtn" class="cart-btn">🛒 Cart (<span id="cartCount">0</span>)</button>
+  </div>
+</header>
+
+<section class="hero wrap">
+  <div>
+    <p class="eyebrow">Roasted in Cairo • Delivered across Egypt</p>
+    <h1>Specialty coffee,<br>roasted fresh every week.</h1>
+    <p class="lede">Single-origin beans and house blends, priced and stocked live by our Go backend. No stale listings — what you see is what's in the roastery.</p>
+    <a class="btn" href="#shop">Shop the beans ↓</a>
+    <p class="note">Free delivery over EGP 600 • Demo checkout — test card 4242 4242 4242 4242</p>
+  </div>
+  <div class="hero-card"><span class="big">☕</span><p>Today's roast<br><strong id="heroRoast">Loading…</strong></p></div>
+</section>
+
+<main class="wrap">
+  <section id="shop">
+    <h2>Shop</h2>
+    <p class="muted" id="status">Loading products from the backend…</p>
+    <div id="products" class="grid"></div>
+  </section>
+
+  <section id="how">
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li><strong>Pick your beans</strong> — stock and prices come straight from the server.</li>
+      <li><strong>Check out</strong> — your order is created by the Go backend, which calculates the total.</li>
+      <li><strong>Pay</strong> — demo Stripe-style gateway. Use test card 4242 4242 4242 4242.</li>
+      <li><strong>We roast &amp; ship</strong> — track it in the dashboard.</li>
+    </ol>
+  </section>
+</main>
+
+<!-- Cart / checkout drawer -->
+<aside id="drawer" class="drawer" hidden>
+  <div class="drawer-head"><h3>Your cart</h3><button id="closeDrawer">✕</button></div>
+  <div id="cartItems"></div>
+  <div id="checkout">
+    <h3>Checkout</h3>
+    <input id="cName" placeholder="Full name" required>
+    <input id="cEmail" type="email" placeholder="Email" required>
+    <input id="cPhone" placeholder="Phone" required>
+    <input id="cAddress" placeholder="Delivery address — Cairo, Egypt" required>
+    <button class="btn wide" id="placeOrder">Place order</button>
+    <div id="payBox" hidden>
+      <h3>Payment</h3>
+      <p class="muted">Order <span id="orderId"></span> • Total <strong id="payTotal"></strong></p>
+      <input id="cardNumber" placeholder="4242 4242 4242 4242" maxlength="19">
+      <div class="row"><input id="cardExp" placeholder="MM / YY"><input id="cardCvc" placeholder="CVC"></div>
+      <button class="btn wide" id="payBtn">Pay now</button>
+    </div>
+    <p id="msg" class="msg"></p>
+  </div>
+</aside>
+
+<footer><div class="wrap muted">Nile Roast — demo store. Backend: Go. Frontend: HTML / CSS / JS only. All data via API.</div></footer>
+<script src="app.js"></script>
+</body>
+</html>

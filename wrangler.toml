@@ -1,0 +1,6 @@
+# Cloudflare Pages — frontend only (HTML/CSS/JS).
+# Deploy: npx wrangler pages deploy frontend --project-name nile-roast
+# The Go backend lives on Render (see render.yaml) — set API_URL there,
+# or point the Pages site at the backend URL in your own deploy.
+name = "nile-roast"
+pages_build_output_dir = "frontend"
